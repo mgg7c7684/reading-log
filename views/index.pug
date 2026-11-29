@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h2 本を追加
+  form(method='post', action='/add')
+    input(name='title', placeholder='タイトル(必須)', required)
+    input(name='author', placeholder='著者')
+    select(name='status')
+      each label, key in statuses
+        option(value=key)= label
+    textarea(name='memo', rows='3', placeholder='感想・メモ')
+    button(type='submit') 追加する
+
+  h2 本の一覧
+  if books.length === 0
+    p まだ本が登録されていません。
+  each book in books
+    .book
+      p
+        strong= book.title
+      p= (book.author || '著者未入力') + ' / ' + statuses[book.status]
+      if book.memo
+        p.memo= book.memo
+      a(href=('/edit?id=' + book.id)) 編集
+      form.inline(method='post', action='/delete', onsubmit='return confirm("この本を削除しますか?")')
+        input(type='hidden', name='id', value=book.id)
+        button(type='submit') 削除

@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  h2 本を編集
+  form(method='post', action='/update')
+    input(type='hidden', name='id', value=book.id)
+    input(name='title', value=book.title, required)
+    input(name='author', value=book.author)
+    select(name='status')
+      each label, key in statuses
+        option(value=key, selected=(book.status === key))= label
+    textarea(name='memo', rows='3')= book.memo
+    button(type='submit') 保存する
+  p
+    a(href='/') もどる

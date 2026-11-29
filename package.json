@@ -1,0 +1,14 @@
+{
+  "name": "reading-log",
+  "version": "1.0.0",
+  "description": "本棚ログ(読書記録アプリ)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pug": "3.0.3"
+  }
+}
